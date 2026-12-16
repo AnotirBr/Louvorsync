@@ -170,7 +170,7 @@ function openVideoById(id){let s=songs.find(x=>x.id==id);if(s)openVideo(s.title,
 function searchYouTubePopup(){if(!$('q').value.trim())$('q').value='louvor worship';openPicker()}
 function openPicker(){$('pkQuery').value=$('q').value.trim()||$('sTitle').value.trim();$('pickerModal').classList.remove('hidden');pickerPreview();if($('pkQuery').value)pickerSearch()}
 function closePicker(){$('pickerModal').classList.add('hidden')}
-const YT_API_KEY=''; AIzaSyCGYtev27luLcuEeu_CAjv42WOO1pYhfNs// cole aqui a chave da API do YouTube (Google Cloud) — ou configure pelo botão 🔑 no app
+const YT_API_KEY='AIzaSyCGYtev27luLcuEeu_CAjv42WOO1pYhfNs';
 function ytKey(){return localStorage.getItem('ls_ytkey')||YT_API_KEY}
 function setYtKey(){let k=prompt('Chave da API do YouTube (YouTube Data API v3):',ytKey());if(k!==null){localStorage.setItem('ls_ytkey',k.trim());$('pkStatus').textContent=k.trim()?'✅ Chave salva. Busque novamente.':'Chave removida.'}}
 async function ytApiSearch(q){let k=ytKey();if(!k)return null;let r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=15&videoEmbeddable=true&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(k));if(!r.ok){let j=await r.json().catch(()=>({}));console.warn('YouTube API',j);return null}let j=await r.json(),tx=document.createElement('textarea');const un=h=>{tx.innerHTML=h||'';return tx.value};return (j.items||[]).filter(v=>v.id&&v.id.videoId).map(v=>({url:'/watch?v='+v.id.videoId,title:un(v.snippet.title),uploaderName:un(v.snippet.channelTitle),thumbnail:((v.snippet.thumbnails||{}).medium||{}).url||''}))}
