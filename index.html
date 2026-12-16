@@ -1,29 +1,19 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LouvorSync • Pibi Exército de Deus</title>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LouvorSync • Pibi Exército de Deus</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:Montserrat,Arial,sans-serif;background:#0a0a0a;color:#eee}
-.hidden{display:none!important}
-button{cursor:pointer;border:0;font-family:inherit}
+.hidden{display:none!important}button{cursor:pointer;border:0;font-family:inherit}
 input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#171717;color:#fff}
 label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c9a227}
 .btn{background:#c9a227;color:#000;font-weight:800;padding:12px 18px;border-radius:30px}
 .btn2{background:#222;color:#fff;border:1px solid #444;padding:11px 16px;border-radius:30px;font-weight:700}
-.btn:active{transform:scale(.98)}
-/* LOGIN */
 #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.94)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=1800&auto=format&fit=crop') center/cover}
 .loginCard{width:min(430px,100%);background:rgba(12,12,12,.92);border:1px solid #3a3215;border-top:4px solid #c9a227;border-radius:22px;padding:32px;box-shadow:0 30px 80px #000}
-.loginCard h1{font-family:'Bebas Neue';font-size:54px;letter-spacing:.06em;line-height:.9;text-align:center}
-.loginCard h1 span{color:#c9a227}.sub{text-align:center;color:#aaa;font-size:13px;margin:8px 0 22px}
+.loginCard h1{font-family:'Bebas Neue';font-size:54px;letter-spacing:.06em;line-height:.9;text-align:center}.loginCard h1 span{color:#c9a227}.sub{text-align:center;color:#aaa;font-size:13px;margin:8px 0 22px}
 .field{margin-bottom:14px}.field input{margin-top:6px}
 .tabs{display:flex;background:#1c1c1c;border-radius:30px;padding:4px;margin-bottom:20px}.tabs button{flex:1;padding:10px;border-radius:30px;background:transparent;color:#aaa;font-weight:800}.tabs button.active{background:#c9a227;color:#000}
-.msg{min-height:20px;font-size:13px;color:#ff8f8f;text-align:center;margin:8px 0}
-.demo{background:#1a1708;border:1px dashed #c9a22766;padding:10px;border-radius:10px;font-size:12px;text-align:center;color:#d8c57a}
-/* APP */
+.msg{min-height:20px;font-size:13px;color:#ff8f8f;text-align:center;margin:8px 0}.demo{background:#1a1708;border:1px dashed #c9a22766;padding:10px;border-radius:10px;font-size:12px;text-align:center;color:#d8c57a}
 header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.95);backdrop-filter:blur(10px);border-bottom:1px solid #2a2408;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
 .logo{font-family:'Bebas Neue';font-size:30px;letter-spacing:.07em}.logo span{color:#c9a227}.church{font-size:10px;letter-spacing:.22em;color:#999;text-transform:uppercase}
 nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}nav button{background:transparent;color:#bbb;padding:9px 12px;border-radius:20px;font-weight:700;font-size:13px}nav button.active{background:#c9a227;color:#000}
@@ -32,239 +22,90 @@ nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}nav button{backgr
 main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:-34px 0 24px;position:relative;z-index:2}
 .stat{background:#151515;border:1px solid #2b2b2b;border-top:3px solid #c9a227;border-radius:16px;padding:20px}.stat b{font-size:34px;color:#c9a227}.stat p{font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:.1em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:#151515;border:1px solid #292929;border-radius:18px;overflow:hidden}.cardBody{padding:16px}
-.card img{width:100%;height:150px;object-fit:cover;background:#222}
-.badge{display:inline-block;background:#c9a227;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;margin:3px 2px}
-.badge.gray{background:#2b2b2b;color:#ddd;border:1px solid #444}.badge.green{background:#173d27;color:#7ee2a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{background:#151515;border:1px solid #292929;border-radius:18px;overflow:hidden}.cardBody{padding:16px}.card img{width:100%;height:150px;object-fit:cover;background:#222}
+.badge{display:inline-block;background:#c9a227;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:20px;margin:3px 2px}.badge.gray{background:#2b2b2b;color:#ddd;border:1px solid #444}.badge.green{background:#173d27;color:#7ee2a8}
 h3.sec{font-family:'Bebas Neue';font-size:38px;letter-spacing:.05em;margin:28px 0 12px}h3.sec span{color:#c9a227}
 .searchBox{background:#141310;border:1px solid #332b0e;border-radius:20px;padding:18px;margin-bottom:16px}
 .row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}@media(max-width:800px){.row{grid-template-columns:1fr}nav{width:100%}}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#141414;border:1px solid #2a2a2a;padding:18px;border-radius:18px;margin:14px 0}
-table{width:100%;border-collapse:collapse;background:#141414;border-radius:14px;overflow:hidden}th,td{padding:12px;border-bottom:1px solid #262626;text-align:left;font-size:14px}th{color:#c9a227;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
 .listItem{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#151515;border:1px solid #282828;padding:14px;border-radius:14px;margin-bottom:10px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
-.modalBox{width:min(920px,100%);background:#111;border:1px solid #c9a22755;border-radius:20px;padding:16px}
-.modalBox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
-.close{float:right;background:#c9a227;font-weight:900;border-radius:50%;width:36px;height:36px}
-.similar{font-size:12px;color:#9ad1ff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}.modalBox{width:min(920px,100%);background:#111;border:1px solid #c9a22755;border-radius:20px;padding:16px}.modalBox iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.close{float:right;background:#c9a227;font-weight:900;border-radius:50%;width:36px;height:36px}
 @media print{header,nav,.noPrint{display:none}body{background:#fff;color:#000}}
-</style>
-</head>
-<body>
-
-<!-- LOGIN -->
-<section id="loginScreen">
- <div class="loginCard">
-  <div style="text-align:center;font-size:34px">✝️</div>
-  <h1>LOUVOR<span>SYNC</span></h1>
-  <p class="sub">MINISTÉRIO DE LOUVOR<br><b style="color:#c9a227">PIBI EXÉRCITO DE DEUS</b></p>
-  <div class="tabs"><button id="tabLogin" class="active" onclick="setTab('login')">Entrar</button><button id="tabReg" onclick="setTab('reg')">Criar conta</button></div>
-  <div id="regName" class="field hidden"><label>Nome completo</label><input id="inName" placeholder="Ex.: Maria Silva"></div>
-  <div class="field"><label>E-mail</label><input id="inEmail" type="email" placeholder="voce@igreja.com"></div>
-  <div class="field"><label>Senha</label><input id="inPass" type="password" placeholder="••••••"></div>
-  <div id="regRole" class="field hidden"><label>Função no ministério</label><select id="inRole"><option>Ministro de Louvor</option><option>Cantor(a)</option><option>Músico</option><option>Coordenação</option></select></div>
-  <p class="msg" id="loginMsg"></p>
-  <button class="btn" style="width:100%" onclick="auth()">Entrar no LouvorSync →</button>
-  <div class="demo" style="margin-top:14px">Acesso de teste<br><b>admin@pibi.com</b> • senha <b>123456</b><br><button class="btn2" style="margin-top:8px;padding:7px 12px" onclick="fillDemo()">Preencher acesso de teste</button></div>
- </div>
-</section>
-
-<!-- APP -->
-<div id="app" class="hidden">
-<header>
- <div><div class="logo">LOUVOR<span>SYNC</span></div><div class="church">Pibi • Exército de Deus</div></div>
- <nav id="menu">
-  <button data-page="home" class="active" onclick="showPage('home')">Início</button>
-  <button data-page="musicas" onclick="showPage('musicas')">🎶 Músicas</button>
-  <button data-page="cantores" onclick="showPage('cantores')">🎤 Cantores</button>
-  <button data-page="banda" onclick="showPage('banda')">👥 Banda</button>
-  <button data-page="escalas" onclick="showPage('escalas')">📅 Escalas</button>
-  <button data-page="trimestral" onclick="showPage('trimestral')">🗓️ Trimestral</button>
- </nav>
- <div style="text-align:right"><div id="userName" style="font-weight:800;font-size:13px"></div><button class="btn2" style="padding:7px 12px;font-size:12px" onclick="logout()">Sair</button></div>
-</header>
-
-<section id="page-home" class="page">
- <div class="hero"><div><p style="color:#c9a227;letter-spacing:.3em;font-weight:800;font-size:12px">MINISTÉRIO DE LOUVOR</p><h2>EXÉRCITO<br><span>DE DEUS</span></h2><p>Escalas, repertório, tonalidades e vídeos — tudo organizado para o culto.</p></div></div>
- <main>
-  <div class="stats">
-   <div class="stat"><b id="stMusicas">0</b><p>Músicas</p></div>
-   <div class="stat"><b id="stCantores">0</b><p>Cantores</p></div>
-   <div class="stat"><b id="stMembros">0</b><p>Integrantes</p></div>
-   <div class="stat"><b id="stEscalas">0</b><p>Escalas</p></div>
-  </div>
-  <h3 class="sec">Próximas <span>Escalas</span></h3><div id="nextScales"></div>
-  <h3 class="sec">Músicas em <span>Destaque</span></h3><div class="grid" id="homeSongs"></div>
- </main>
-</section>
-
-<section id="page-musicas" class="page hidden"><main>
- <h3 class="sec">Repertório & <span>YouTube</span></h3>
- <div class="searchBox">
-  <div class="row">
-   <div><label>🔎 Pesquisar música / artista / assistir no YouTube aqui dentro</label><input id="q" placeholder="Ex.: Oceanos, Hillsong, worship..." oninput="renderSongs()"></div>
-   <div><label>Tom desejado</label><select id="qTom" onchange="renderSongs()"><option value="">Tom exato/parecido</option></select></div>
-   <div><label>Tipo de busca</label><select id="qMode" onchange="renderSongs()"><option value="similar">Exato + parecidos (±2 tons)</option><option value="exact">Somente tom exato</option><option value="all">Todas</option></select></div>
-   <button class="btn" onclick="searchYouTubeInside()">▶ Buscar no YouTube</button>
-  </div>
-  <p style="font-size:12px;color:#999;margin-top:10px">Círculo de quintas: tons vizinhos são os mais fáceis de adaptar. Ex.: desejado <b>G</b> → parecidos <b>C, D, Am, Em</b> (semitons próximos).</p>
-  <div id="ytSearchResult" style="margin-top:12px"></div>
- </div>
- <button class="btn" onclick="document.getElementById('songForm').classList.toggle('hidden')">＋ Adicionar música</button>
- <div id="songForm" class="form hidden">
-  <div><label>Título *</label><input id="sTitle"></div><div><label>Artista</label><input id="sArtist"></div>
-  <div><label>Tonalidade *</label><select id="sTom"></select></div><div><label>BPM</label><input id="sBpm" type="number" placeholder="72"></div>
-  <div><label>Categoria</label><select id="sCat"><option>Adoração</option><option>Louvor</option><option>Comunhão</option><option>Clamor</option><option>Abertura</option></select></div>
-  <div><label>Link do YouTube</label><input id="sUrl" placeholder="https://youtube.com/watch?v=..."></div>
-  <div style="grid-column:1/-1"><label>Observações</label><textarea id="sObs" placeholder="Tom confortável do cantor, capotraste, andamento..."></textarea></div>
-  <button class="btn" onclick="addSong()">Salvar música</button>
- </div>
- <div class="grid" id="songGrid" style="margin-top:16px"></div>
- <p id="noSong" class="hidden" style="color:#aaa;padding:20px;text-align:center">Nenhuma música encontrada nesse tom. Tente “parecidos” ou cadastre uma nova.</p>
-</main></section>
-
-<section id="page-cantores" class="page hidden"><main>
- <h3 class="sec">Cantores & <span>Vozes</span></h3>
- <button class="btn" onclick="document.getElementById('singerForm').classList.toggle('hidden')">＋ Adicionar cantor</button>
- <div id="singerForm" class="form hidden">
-  <div><label>Nome *</label><input id="cName"></div>
-  <div><label>Função</label><select id="cRole"><option>Ministro(a)</option><option>Cantor(a) principal</option><option>Backing vocal</option></select></div>
-  <div><label>Tipo de voz</label><select id="cVoice"><option>Soprano</option><option>Contralto</option><option>Tenor</option><option>Barítono</option><option>Baixo</option></select></div>
-  <div><label>Tom confortável</label><select id="cTom"></select></div>
-  <div><label>WhatsApp</label><input id="cWhats" placeholder="(11) 99999-9999"></div>
-  <button class="btn" onclick="addSinger()">Salvar cantor</button>
- </div>
- <div id="singerList" style="margin-top:16px"></div>
-</main></section>
-
-<section id="page-banda" class="page hidden"><main>
- <h3 class="sec">Banda & <span>Nomes</span></h3>
- <button class="btn" onclick="document.getElementById('bandForm').classList.toggle('hidden')">＋ Adicionar nome</button>
- <div id="bandForm" class="form hidden">
-  <div><label>Nome *</label><input id="bName"></div>
-  <div><label>Instrumento / Função</label><select id="bRole"><option>Vocal</option><option>Backing Vocal</option><option>Bateria</option><option>Guitarra</option><option>Violão</option><option>Teclado</option><option>Contrabaixo</option></select></div>
-  <div><label>WhatsApp</label><input id="bWhats"></div>
-  <button class="btn" onclick="addMember()">Salvar integrante</button>
- </div>
- <div id="bandList" style="margin-top:16px"></div>
-</main></section>
-
-<section id="page-escalas" class="page hidden"><main>
- <h3 class="sec">Montar <span>Escala</span></h3>
- <div class="form">
-  <div><label>Data *</label><input id="eDate" type="date"></div>
-  <div><label>Culto</label><select id="eType"><option>Domingo — Manhã</option><option>Domingo — Noite</option><option>Quarta-feira</option><option>Sábado</option><option>Evento Especial</option></select></div>
-  <div><label>Cantor(a) principal</label><select id="eSinger"></select></div>
-  <div><label>Backing</label><select id="eBacking"></select></div>
-  <div><label>Bateria</label><select id="eDrums"></select></div>
-  <div><label>Guitarra</label><select id="eGuitar"></select></div>
-  <div><label>Teclado</label><select id="eKeys"></select></div>
-  <div><label>Contrabaixo</label><select id="eBass"></select></div>
-  <div style="grid-column:1/-1"><label>Músicas do culto (Ctrl/Cmd + clique para várias)</label><select id="eSongs" multiple size="5"></select></div>
-  <button class="btn" onclick="addScale()">Salvar escala</button>
- </div>
- <div id="scaleList"></div>
-</main></section>
-
-<section id="page-trimestral" class="page hidden"><main>
- <h3 class="sec">Escala <span>Trimestral</span></h3>
- <div class="searchBox"><label>Trimestre (mês inicial)</label><input id="triMonth" type="month" style="max-width:240px;margin:8px 0">
- <button class="btn" onclick="genTrimester()">Gerar 3 meses de domingos</button>
- <button class="btn2 noPrint" onclick="window.print()">🖨️ Imprimir / PDF</button>
- <button class="btn2 noPrint" onclick="shareWhats()">💬 Enviar por WhatsApp</button></div>
- <div id="triList"></div>
-</main></section>
-</div>
-
-<!-- VIDEO MODAL -->
-<div id="videoModal" class="modal hidden"><div class="modalBox"><button class="close" onclick="closeVideo()">✕</button><h3 id="videoTitle" style="margin-bottom:12px"></h3><div id="videoWrap"><iframe id="videoFrame" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Vídeo do YouTube"></iframe></div><p id="videoInfo" style="margin-top:10px;color:#aaa;font-size:13px"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a id="videoExternal" class="btn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="#">↗ Abrir no YouTube (se o dono bloquear aqui)</a><button class="btn2" onclick="closeVideo()">Fechar</button></div><p style="margin-top:8px;color:#888;font-size:12px">Alguns vídeos são bloqueados pelo próprio YouTube/dono para exibição em outros sites. Nesses casos, use o botão acima — o problema não é o LouvorSync.</p></div></div>
-
+</style></head><body>
+<section id="loginScreen"><div class="loginCard"><div style="text-align:center;font-size:34px">✝️</div><h1>LOUVOR<span>SYNC</span></h1><p class="sub">MINISTÉRIO DE LOUVOR<br><b style="color:#c9a227">PIBI EXÉRCITO DE DEUS</b></p>
+<div class="tabs"><button id="tabLogin" class="active" onclick="setTab('login')">Entrar</button><button id="tabReg" onclick="setTab('reg')">Criar conta</button></div>
+<div id="regName" class="field hidden"><label>Nome completo</label><input id="inName" placeholder="Ex.: Maria Silva"></div>
+<div class="field"><label>E-mail</label><input id="inEmail" type="email" placeholder="voce@igreja.com"></div>
+<div class="field"><label>Senha</label><input id="inPass" type="password" placeholder="••••••"></div>
+<div id="regRole" class="field hidden"><label>Função no ministério</label><select id="inRole"><option>Ministro de Louvor</option><option>Cantor(a)</option><option>Músico</option><option>Coordenação</option></select></div>
+<p class="msg" id="loginMsg"></p><button class="btn" style="width:100%" onclick="auth()">Entrar no LouvorSync →</button>
+<div class="demo" style="margin-top:14px">Acesso de teste<br><b>admin@pibi.com</b> • senha <b>123456</b><br><button class="btn2" style="margin-top:8px;padding:7px 12px" onclick="fillDemo()">Preencher acesso de teste</button></div></div></section>
+<div id="app" class="hidden"><header><div><div class="logo">LOUVOR<span>SYNC</span></div><div class="church">Pibi • Exército de Deus</div></div>
+<nav id="menu"><button data-page="home" class="active" onclick="showPage('home')">Início</button><button data-page="musicas" onclick="showPage('musicas')">🎶 Músicas</button><button data-page="cantores" onclick="showPage('cantores')">🎤 Cantores</button><button data-page="banda" onclick="showPage('banda')">👥 Banda</button><button data-page="escalas" onclick="showPage('escalas')">📅 Escalas</button><button data-page="trimestral" onclick="showPage('trimestral')">🗓️ Trimestral</button></nav>
+<div style="text-align:right"><div id="userName" style="font-weight:800;font-size:13px"></div><button class="btn2" style="padding:7px 12px;font-size:12px" onclick="logout()">Sair</button></div></header>
+<section id="page-home" class="page"><div class="hero"><div><p style="color:#c9a227;letter-spacing:.3em;font-weight:800;font-size:12px">MINISTÉRIO DE LOUVOR</p><h2>EXÉRCITO<br><span>DE DEUS</span></h2><p>Escalas, repertório, tonalidades e vídeos — tudo organizado para o culto.</p></div></div><main>
+<div class="stats"><div class="stat"><b id="stMusicas">0</b><p>Músicas</p></div><div class="stat"><b id="stCantores">0</b><p>Cantores</p></div><div class="stat"><b id="stMembros">0</b><p>Integrantes</p></div><div class="stat"><b id="stEscalas">0</b><p>Escalas</p></div></div>
+<h3 class="sec">Próximas <span>Escalas</span></h3><div id="nextScales"></div><h3 class="sec">Músicas em <span>Destaque</span></h3><div class="grid" id="homeSongs"></div></main></section>
+<section id="page-musicas" class="page hidden"><main><h3 class="sec">Repertório & <span>YouTube</span></h3><div class="searchBox"><div class="row">
+<div><label>🔎 Pesquisar música / artista</label><input id="q" placeholder="Ex.: Oceanos, Hillsong..." oninput="renderSongs()"></div>
+<div><label>Tom desejado</label><select id="qTom" onchange="renderSongs()"><option value="">Tom exato/parecido</option></select></div>
+<div><label>Tipo de busca</label><select id="qMode" onchange="renderSongs()"><option value="similar">Exato + parecidos (±2 tons)</option><option value="exact">Somente tom exato</option><option value="all">Todas</option></select></div>
+<button class="btn" onclick="searchYouTubeInside()">▶ Buscar no YouTube</button></div>
+<p style="font-size:12px;color:#999;margin-top:10px">Desejado <b>G</b> → parecidos <b>C, D, Am, Em</b>.</p><div id="ytSearchResult" style="margin-top:12px"></div></div>
+<button class="btn" onclick="document.getElementById('songForm').classList.toggle('hidden')">＋ Adicionar música</button>
+<div id="songForm" class="form hidden"><div><label>Título *</label><input id="sTitle"></div><div><label>Artista</label><input id="sArtist"></div><div><label>Tonalidade *</label><select id="sTom"></select></div><div><label>BPM</label><input id="sBpm" type="number" placeholder="72"></div><div><label>Categoria</label><select id="sCat"><option>Adoração</option><option>Louvor</option><option>Comunhão</option><option>Clamor</option><option>Abertura</option></select></div><div><label>Link do YouTube</label><input id="sUrl" placeholder="https://youtube.com/watch?v=..."></div><div style="grid-column:1/-1"><label>Observações</label><textarea id="sObs"></textarea></div><button class="btn" onclick="addSong()">Salvar música</button></div>
+<div class="grid" id="songGrid" style="margin-top:16px"></div><p id="noSong" class="hidden" style="color:#aaa;padding:20px;text-align:center">Nenhuma música encontrada nesse tom.</p></main></section>
+<section id="page-cantores" class="page hidden"><main><h3 class="sec">Cantores & <span>Vozes</span></h3><button class="btn" onclick="document.getElementById('singerForm').classList.toggle('hidden')">＋ Adicionar cantor</button><div id="singerForm" class="form hidden"><div><label>Nome *</label><input id="cName"></div><div><label>Função</label><select id="cRole"><option>Ministro(a)</option><option>Cantor(a) principal</option><option>Backing vocal</option></select></div><div><label>Tipo de voz</label><select id="cVoice"><option>Soprano</option><option>Contralto</option><option>Tenor</option><option>Barítono</option><option>Baixo</option></select></div><div><label>Tom confortável</label><select id="cTom"></select></div><div><label>WhatsApp</label><input id="cWhats"></div><button class="btn" onclick="addSinger()">Salvar cantor</button></div><div id="singerList" style="margin-top:16px"></div></main></section>
+<section id="page-banda" class="page hidden"><main><h3 class="sec">Banda & <span>Nomes</span></h3><button class="btn" onclick="document.getElementById('bandForm').classList.toggle('hidden')">＋ Adicionar nome</button><div id="bandForm" class="form hidden"><div><label>Nome *</label><input id="bName"></div><div><label>Instrumento / Função</label><select id="bRole"><option>Vocal</option><option>Backing Vocal</option><option>Bateria</option><option>Guitarra</option><option>Violão</option><option>Teclado</option><option>Contrabaixo</option></select></div><div><label>WhatsApp</label><input id="bWhats"></div><button class="btn" onclick="addMember()">Salvar integrante</button></div><div id="bandList" style="margin-top:16px"></div></main></section>
+<section id="page-escalas" class="page hidden"><main><h3 class="sec">Montar <span>Escala</span></h3><div class="form"><div><label>Data *</label><input id="eDate" type="date"></div><div><label>Culto</label><select id="eType"><option>Domingo — Manhã</option><option>Domingo — Noite</option><option>Quarta-feira</option><option>Sábado</option><option>Evento Especial</option></select></div><div><label>Cantor(a) principal</label><select id="eSinger"></select></div><div><label>Backing</label><select id="eBacking"></select></div><div><label>Bateria</label><select id="eDrums"></select></div><div><label>Guitarra</label><select id="eGuitar"></select></div><div><label>Teclado</label><select id="eKeys"></select></div><div><label>Contrabaixo</label><select id="eBass"></select></div><div style="grid-column:1/-1"><label>Músicas do culto</label><select id="eSongs" multiple size="5"></select></div><button class="btn" onclick="addScale()">Salvar escala</button></div><div id="scaleList"></div></main></section>
+<section id="page-trimestral" class="page hidden"><main><h3 class="sec">Escala <span>Trimestral</span></h3><div class="searchBox"><label>Trimestre (mês inicial)</label><input id="triMonth" type="month" style="max-width:240px;margin:8px 0"> <button class="btn" onclick="genTrimester()">Gerar 3 meses de domingos</button> <button class="btn2 noPrint" onclick="window.print()">🖨️ Imprimir / PDF</button> <button class="btn2 noPrint" onclick="shareWhats()">💬 WhatsApp</button></div><div id="triList"></div></main></section></div>
+<div id="videoModal" class="modal hidden"><div class="modalBox"><button class="close" onclick="closeVideo()">✕</button><h3 id="videoTitle" style="margin-bottom:12px"></h3><iframe id="videoFrame" allow="autoplay;encrypted-media;picture-in-picture;frameborder;web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p id="videoInfo" style="margin-top:10px;color:#aaa;font-size:13px"></p><p style="margin-top:8px;font-size:12px;color:#888">Se aparecer “Vídeo indisponível”, o dono bloqueou a incorporação neste vídeo. <a id="videoExternal" target="_blank" rel="noopener" style="color:#c9a227;font-weight:800" href="#">Abrir no YouTube ↗</a></p></div></div>
 <script>
 const TONS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","Cm","C#m","Dm","D#m","Em","Fm","F#m","Gm","G#m","Am","A#m","Bm"];
-const BASE={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Cm:0,"C#m":1,Dm:2,"D#m":3,Em:4,Fm:5,"F#m":6,Gm:7,"G#m":8,Am:9,"A#m":10,Bm:11};
-const $=id=>document.getElementById(id);
-const load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let mode='login';
-// seed users
-let users=load('ls_users',[{name:'Administrador Pibi',email:'admin@pibi.com',pass:'123456',role:'Ministro de Louvor'}]); save('ls_users',users);
-let songs=load('ls_songs',[
- {id:1,title:'Oceanos (Onde Meus Pés Podem Falhar)',artist:'Hillsong em Português',tom:'G',bpm:66,cat:'Adoração',url:'https://www.youtube.com/watch?v=1p0x-sVarKg',obs:'Subir tom para A se o cantor confortável'},
- {id:2,title:'Quão Grande És',artist:'Fernandinho',tom:'Ab',bpm:72,cat:'Louvor',url:'https://www.youtube.com/watch?v=du2tH1KEd7c',obs:''},
- {id:3,title:'Grandes Coisas',artist:'Fernandinho',tom:'D',bpm:78,cat:'Louvor',url:'https://www.youtube.com/watch?v=1wP0l9T0p0o',obs:''}]);
+const BASE={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Cm:0,"C#m":1,Dm:2,"D#m":3,Em:4,Fm:5,"F#m":6,Gm:7,"G#m":8,Am:9,"A#m":10,Bm:11,Ab:8};
+const $=id=>document.getElementById(id);const load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d));const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let mode='login';let users=load('ls_users',[{name:'Administrador Pibi',email:'admin@pibi.com',pass:'123456',role:'Ministro de Louvor'}]);save('ls_users',users);
+let songs=load('ls_songs',[{id:1,title:'Oceanos (Onde Meus Pés Podem Falhar)',artist:'Hillsong em Português',tom:'G',bpm:66,cat:'Adoração',url:'https://www.youtube.com/watch?v=1p0x-sVarKg',obs:''},{id:2,title:'Quão Grande És',artist:'Fernandinho',tom:'G#',bpm:72,cat:'Louvor',url:'https://www.youtube.com/watch?v=du2tH1KEd7c',obs:''},{id:3,title:'Grandes Coisas',artist:'Fernandinho',tom:'D',bpm:78,cat:'Louvor',url:'https://www.youtube.com/watch?v=1wP0l9T0p0o',obs:''}]);songs=songs.map(s=>{if(s.tom=='Ab')s.tom='G#';return s});
 let singers=load('ls_singers',[{id:1,name:'Ana Clara Santos',role:'Cantora principal',voice:'Soprano',tom:'G',whats:''},{id:2,name:'Lucas Almeida',role:'Ministro(a)',voice:'Tenor',tom:'D',whats:''}]);
 let members=load('ls_members',[{id:1,name:'Pedro Rocha',role:'Bateria',whats:''},{id:2,name:'Rafael Lima',role:'Guitarra',whats:''},{id:3,name:'Mariana Costa',role:'Teclado',whats:''},{id:4,name:'João Ferreira',role:'Contrabaixo',whats:''}]);
 let scales=load('ls_scales',[]);
-// populate tone selects
 ['qTom','sTom','cTom'].forEach(id=>{let s=$(id);TONS.forEach(t=>{let o=document.createElement('option');o.value=t;o.textContent=t;s.append(o)})});
 function setTab(t){mode=t;$('tabLogin').classList.toggle('active',t=='login');$('tabReg').classList.toggle('active',t=='reg');$('regName').classList.toggle('hidden',t=='login');$('regRole').classList.toggle('hidden',t=='login');$('loginMsg').textContent=''}
 function fillDemo(){$('inEmail').value='admin@pibi.com';$('inPass').value='123456'}
-function auth(){
- let e=$('inEmail').value.trim().toLowerCase(),p=$('inPass').value,n=$('inName').value.trim();
- if(mode=='reg'){if(!n||!e||p.length<6)return $('loginMsg').textContent='Preencha nome, e-mail e senha (mín. 6).';if(users.find(u=>u.email==e))return $('loginMsg').textContent='E-mail já cadastrado. Faça login.';users.push({name:n,email:e,pass:p,role:$('inRole').value});save('ls_users',users);$('loginMsg').style.color='#7ee2a8';$('loginMsg').textContent='Conta criada! Entrando...';setTimeout(()=>login(e),600)}
- else{let u=users.find(u=>u.email==e&&u.pass==p);if(!u)return $('loginMsg').textContent='E-mail ou senha inválidos.';login(e)}
-}
+function auth(){let e=$('inEmail').value.trim().toLowerCase(),p=$('inPass').value,n=$('inName').value.trim();if(mode=='reg'){if(!n||!e||p.length<6)return $('loginMsg').textContent='Preencha nome, e-mail e senha (mín. 6).';if(users.find(u=>u.email==e))return $('loginMsg').textContent='E-mail já cadastrado.';users.push({name:n,email:e,pass:p,role:$('inRole').value});save('ls_users',users);$('loginMsg').style.color='#7ee2a8';$('loginMsg').textContent='Conta criada! Entrando...';setTimeout(()=>login(e),600)}else{let u=users.find(u=>u.email==e&&u.pass==p);if(!u)return $('loginMsg').textContent='E-mail ou senha inválidos.';login(e)}}
 function login(email){let u=users.find(u=>u.email==email);localStorage.setItem('ls_session',email);$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('userName').textContent=u.name;renderAll()}
 function logout(){localStorage.removeItem('ls_session');location.reload()}
 if(localStorage.getItem('ls_session'))login(localStorage.getItem('ls_session'));
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active',b.dataset.page==p));window.scrollTo(0,0)}
-function ytId(url){if(!url)return'';let m=url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);return m?m[1]:''}
-function openVideo(title,url,info){
-  let id=ytId(url);
-  $('videoTitle').textContent=title;
-  $('videoInfo').textContent=info||'';
-  if(id){
-    // Primeiro tenta embed padrão (funciona na maioria)
-    $('videoFrame').src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-    // Se der erro ou vídeo indisponível, fallback automático
-    $('videoFrame').onerror=()=>{
-      console.log('Embed padrão falhou, tentando youtube-nocookie...');
-      $('videoFrame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-      $('videoFrame').onerror=()=>{
-        console.log('Ambos falharam — abrindo no YouTube');
-        window.open(`https://www.youtube.com/watch?v=${id}`,'_blank');
-        closeVideo();
-      };
-    };
-  }else{
-    $('videoFrame').src='';
-    $('videoInfo').innerHTML='Este item não tem um vídeo específico vinculado. <a style="color:#c9a227;font-weight:800" target="_blank" href="https://www.youtube.com/results?search_query='+encodeURIComponent(title)+'">Buscar este louvor no YouTube ↗</a><br><span style="color:#888">Abra o vídeo, pegue o link e cadastre na música para assistir aqui dentro.</span>';
-  }
-  $('videoModal').classList.remove('hidden');
-}
+function ytId(url){if(!url)return'';let m=String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{6,})/);return m?m[1]:''}
+function openVideo(title,url,info){let id=ytId(url);$('videoTitle').textContent=title;$('videoInfo').textContent=info||'';
+if(id){$('videoExternal').href='https://www.youtube.com/watch?v='+id;$('videoFrame').src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1';}
+else{$('videoFrame').src='';let u='https://www.youtube.com/results?search_query='+encodeURIComponent(title+' louvor');$('videoExternal').href=u;$('videoInfo').innerHTML='Sem vídeo vinculado. <a style="color:#c9a227;font-weight:800" target="_blank" rel="noopener" href="'+u+'">Buscar no YouTube ↗</a> — depois cadastre o link do vídeo na música.';}
+$('videoModal').classList.remove('hidden')}
 function closeVideo(){$('videoFrame').src='';$('videoModal').classList.add('hidden')}
 function toneDist(a,b){if(!a||!b)return 99;let d=Math.abs((BASE[a]??-9)-(BASE[b]??99));return Math.min(d,12-d)}
-function toneLabel(songTom,want){if(!want)return `<span class="badge">Tom ${songTom}</span>`;let d=toneDist(songTom,want);if(d==0)return `<span class="badge green">✓ Tom exato ${want}</span>`;let diff=((BASE[songTom]-BASE[want]+12)%12);let up=diff>6?diff-12:diff;return `<span class="badge gray">Parecido: ${songTom} (${up>0?'+':''}${up} semitons de ${want})</span>`}
+function toneLabel(songTom,want){if(!want)return '<span class="badge">Tom '+songTom+'</span>';let d=toneDist(songTom,want);if(d==0)return '<span class="badge green">✓ Tom exato '+want+'</span>';let diff=((BASE[songTom]-BASE[want]+12)%12);let up=diff>6?diff-12:diff;return '<span class="badge gray">Parecido: '+songTom+' ('+(up>0?'+':'')+up+' semitons de '+want+')</span>'}
 function filteredSongs(){let q=$('q').value.toLowerCase(),want=$('qTom').value,md=$('qMode').value;return songs.filter(s=>{let ok=!q||(s.title+' '+s.artist).toLowerCase().includes(q);if(!ok)return false;if(!want||md=='all')return true;let d=toneDist(s.tom,want);return md=='exact'?d==0:d<=2})}
-function songCard(s){let want=$('qTom').value,id=ytId(s.url);return `<div class="card">${id?`<img src="https://img.youtube.com/vi/${id}/hqdefault.jpg">`:`<img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop">`}<div class="cardBody"><b>${s.title}</b><div style="color:#aaa;font-size:13px">${s.artist||''} • ${s.bpm?s.bpm+' BPM • ':''}${s.cat||''}</div><div style="margin:8px 0">${toneLabel(s.tom,want)}<span class="badge gray">${s.cat||''}</span></div><p style="font-size:12px;color:#999">${s.obs||''}</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="openVideo('${s.title.replace(/'/g,"")}','${s.url}','Tom original: ${s.tom} • ${s.artist||''}')">▶ Assistir aqui</button><button class="btn2" onclick="shareSong('${s.title.replace(/'/g,"")}','${s.tom}')">💬</button><button class="btn2" onclick="delSong(${s.id})">Excluir</button></div></div></div>`}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function songCard(s){let want=$('qTom').value,id=ytId(s.url);let thumb=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':'https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop';return '<div class="card"><img src="'+thumb+'" onerror="this.src=\'https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800&auto=format&fit=crop\'" loading="lazy" referrerpolicy="no-referrer"><div class="cardBody"><b>'+esc(s.title)+'</b><div style="color:#aaa;font-size:13px">'+esc(s.artist||'')+' • '+(s.bpm?s.bpm+' BPM • ':'')+esc(s.cat||'')+'</div><div style="margin:8px 0">'+toneLabel(s.tom,want)+'</div><p style="font-size:12px;color:#999">'+esc(s.obs||'')+'</p><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="openVideoById('+s.id+')">▶ Assistir aqui</button>'+(id?'<button class="btn2" onclick="window.open(\'https://www.youtube.com/watch?v='+id+'\',\'_blank\')">YouTube ↗</button>':'')+'<button class="btn2" onclick="delSong('+s.id+')">Excluir</button></div></div></div>'}
+function openVideoById(id){let s=songs.find(x=>x.id==id);if(s)openVideo(s.title,s.url,'Tom original: '+s.tom+' • '+(s.artist||''))}
 function renderSongs(){let list=filteredSongs();$('songGrid').innerHTML=list.map(songCard).join('');$('noSong').classList.toggle('hidden',list.length>0);$('homeSongs').innerHTML=songs.slice(0,3).map(songCard).join('')}
-function searchYouTubeInside(){let q=$('q').value.trim()||'louvor worship';let want=$('qTom').value;let query=q+(want?` tom ${want.startsWith('A#')?'Bb':want.replace('#','')} worship`:'' );$('ytSearchResult').innerHTML=`<b>Resultados no YouTube (dentro do LouvorSync):</b><div style="margin-top:8px;border-radius:12px;overflow:hidden"><iframe style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen allow="autoplay;encrypted-media" src="https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(query)}"></iframe></div><p style="font-size:12px;color:#999;margin-top:6px">Se o YouTube bloquear a busca incorporada, <a style="color:#c9a227" target="_blank" href="https://www.youtube.com/results?search_query=${encodeURIComponent(query)}">abrir resultados no YouTube ↗</a> e cole o link do vídeo ao cadastrar a música.</p>`;$('ytSearchResult').scrollIntoView({behavior:'smooth'})}
-function addSong(){let t=$('sTitle').value.trim();if(!t)return alert('Título obrigatório');songs.unshift({id:Date.now(),title:t,artist:$('sArtist').value,tom:$('sTom').value,bpm:$('sBpm').value,cat:$('sCat').value,url:$('sUrl').value,obs:$('sObs').value});saveSongs();renderAll();$('songForm').classList.add('hidden')}
-function delSong(id){if(confirm('Excluir música?')){songs=songs.filter(s=>s.id!=id);saveSongs();renderAll()}}
-function saveSongs(){save('ls_songs',songs)}
-function shareSong(t,tom){window.open('https://wa.me/?text='+encodeURIComponent(`🎶 ${t} — Tom: ${tom}`),'_blank')}
+function searchYouTubeInside(){let q=$('q').value.trim()||'louvor worship';let want=$('qTom').value;let query=q+(want?' tom '+want.replace('#','')+' worship':' completo');let url='https://www.youtube.com/results?search_query='+encodeURIComponent(query);$('ytSearchResult').innerHTML='<div style="background:#1a1708;border:1px solid #332b0e;border-radius:14px;padding:14px"><b>🔎 YouTube:</b> <span style="color:#ddd">'+esc(q)+(want?' — tom '+esc(want):'')+'</span><p style="font-size:13px;color:#bbb;margin:8px 0">O YouTube não permite mais mostrar a busca dentro de outro site. Abra a busca, escolha o vídeo sem bloqueio de incorporação e cadastre o link dele na música.</p><a class="btn" target="_blank" rel="noopener" href="'+url+'" style="display:inline-block;text-decoration:none">▶ Abrir busca no YouTube ↗</a></div>';$('ytSearchResult').scrollIntoView({behavior:'smooth'})}
+function addSong(){let t=$('sTitle').value.trim();if(!t)return alert('Título obrigatório');songs.unshift({id:Date.now(),title:t,artist:$('sArtist').value,tom:$('sTom').value,bpm:$('sBpm').value,cat:$('sCat').value,url:$('sUrl').value,obs:$('sObs').value});save('ls_songs',songs);renderAll();$('songForm').classList.add('hidden')}
+function delSong(id){if(confirm('Excluir música?')){songs=songs.filter(s=>s.id!=id);save('ls_songs',songs);renderAll()}}
 function addSinger(){let n=$('cName').value.trim();if(!n)return alert('Nome obrigatório');singers.push({id:Date.now(),name:n,role:$('cRole').value,voice:$('cVoice').value,tom:$('cTom').value,whats:$('cWhats').value});save('ls_singers',singers);renderAll()}
 function addMember(){let n=$('bName').value.trim();if(!n)return alert('Nome obrigatório');members.push({id:Date.now(),name:n,role:$('bRole').value,whats:$('bWhats').value});save('ls_members',members);renderAll()}
-function opts(arr,sel){return `<option value="">— Selecionar —</option>`+arr.map(x=>`<option ${sel==x.name?'selected':''}>${x.name}</option>`).join('')}
-function renderAll(){
- $('stMusicas').textContent=songs.length;$('stCantores').textContent=singers.length;$('stMembros').textContent=members.length;$('stEscalas').textContent=scales.length;
- renderSongs();
- $('singerList').innerHTML=singers.map(s=>`<div class="listItem"><div><b>🎤 ${s.name}</b><div style="font-size:13px;color:#aaa">${s.role} • ${s.voice}</div><span class="badge">Tom confortável ${s.tom||'-'}</span> ${s.whats?`<span class="badge gray">${s.whats}</span>`:''}</div><button class="btn2" onclick="del('singers',${s.id})">Excluir</button></div>`).join('')||'<p style="color:#aaa">Nenhum cantor cadastrado.</p>';
- $('bandList').innerHTML=members.map(m=>`<div class="listItem"><div><b>${m.name}</b><div style="font-size:13px;color:#aaa">${m.role}</div></div><span class="badge gray">${m.role}</span><button class="btn2" onclick="del('members',${m.id})">Excluir</button></div>`).join('');
- $('eSinger').innerHTML=opts(singers);$('eBacking').innerHTML=opts([...singers.filter(s=>s.role.includes('Backing')),...members.filter(m=>m.role.includes('Backing'))]);
- $('eDrums').innerHTML=opts(members.filter(m=>m.role=='Bateria'));$('eGuitar').innerHTML=opts(members.filter(m=>m.role=='Guitarra'));$('eKeys').innerHTML=opts(members.filter(m=>m.role=='Teclado'));$('eBass').innerHTML=opts(members.filter(m=>m.role=='Contrabaixo'));
- $('eSongs').innerHTML=songs.map(s=>`<option value="${s.id}">${s.title} — ${s.tom}</option>`).join('');
- renderScales();
-}
-function del(type,id){if(type=='singers')singers=singers.filter(x=>x.id!=id);save('ls_singers',singers);if(type=='members'){members=members.filter(x=>x.id!=id);save('ls_members',members)}renderAll()}
+function opts(arr,sel){return '<option value="">— Selecionar —</option>'+arr.map(x=>'<option '+(sel==x.name?'selected':'')+'>'+esc(x.name)+'</option>').join('')}
+function renderAll(){$('stMusicas').textContent=songs.length;$('stCantores').textContent=singers.length;$('stMembros').textContent=members.length;$('stEscalas').textContent=scales.length;renderSongs();
+$('singerList').innerHTML=singers.map(s=>'<div class="listItem"><div><b>🎤 '+esc(s.name)+'</b><div style="font-size:13px;color:#aaa">'+esc(s.role)+' • '+esc(s.voice)+'</div><span class="badge">Tom confortável '+esc(s.tom||'-')+'</span></div><button class="btn2" onclick="del(\'singers\','+s.id+')">Excluir</button></div>').join('')||'<p style="color:#aaa">Nenhum cantor.</p>';
+$('bandList').innerHTML=members.map(m=>'<div class="listItem"><div><b>'+esc(m.name)+'</b><div style="font-size:13px;color:#aaa">'+esc(m.role)+'</div></div><button class="btn2" onclick="del(\'members\','+m.id+')">Excluir</button></div>').join('');
+$('eSinger').innerHTML=opts(singers);$('eBacking').innerHTML=opts([...singers.filter(s=>s.role.includes('Backing')),...members.filter(m=>m.role.includes('Backing'))]);$('eDrums').innerHTML=opts(members.filter(m=>m.role=='Bateria'));$('eGuitar').innerHTML=opts(members.filter(m=>m.role=='Guitarra'));$('eKeys').innerHTML=opts(members.filter(m=>m.role=='Teclado'));$('eBass').innerHTML=opts(members.filter(m=>m.role=='Contrabaixo'));$('eSongs').innerHTML=songs.map(s=>'<option value="'+s.id+'">'+esc(s.title)+' — '+esc(s.tom)+'</option>').join('');renderScales()}
+function del(type,id){if(type=='singers'){singers=singers.filter(x=>x.id!=id);save('ls_singers',singers)}if(type=='members'){members=members.filter(x=>x.id!=id);save('ls_members',members)}renderAll()}
 function addScale(){let d=$('eDate').value;if(!d)return alert('Escolha a data');let ids=[...$('eSongs').selectedOptions].map(o=>+o.value);scales.push({id:Date.now(),date:d,type:$('eType').value,singer:$('eSinger').value,backing:$('eBacking').value,drums:$('eDrums').value,guitar:$('eGuitar').value,keys:$('eKeys').value,bass:$('eBass').value,songs:ids});save('ls_scales',scales);renderAll();alert('Escala salva!')}
-function scaleHTML(sc){let ms=sc.songs.map(id=>songs.find(s=>s.id==id)).filter(Boolean);return `<div class="listItem" style="align-items:flex-start"><div><b>${new Date(sc.date+'T12:00').toLocaleDateString('pt-BR')} • ${sc.type}</b><div style="font-size:13px;color:#ccc;margin-top:6px">🎤 ${sc.singer||'-'} ${sc.backing?'• Backing: '+sc.backing:''}<br>🥁 ${sc.drums||'-'} • 🎸 ${sc.guitar||'-'} • 🎹 ${sc.keys||'-'} • 🎸 Baixo: ${sc.bass||'-'}</div><div>${ms.map(s=>`<span class="badge">${s.title} (${s.tom})</span>`).join('')||'<span class="badge gray">Sem músicas</span>'}</div></div><button class="btn2 noPrint" onclick="delScale(${sc.id})">Excluir</button></div>`}
+function scaleHTML(sc){let ms=sc.songs.map(id=>songs.find(s=>s.id==id)).filter(Boolean);return '<div class="listItem"><div><b>'+new Date(sc.date+'T12:00').toLocaleDateString('pt-BR')+' • '+esc(sc.type)+'</b><div style="font-size:13px;color:#ccc;margin-top:6px">🎤 '+esc(sc.singer||'-')+'<br>🥁 '+esc(sc.drums||'-')+' • 🎸 '+esc(sc.guitar||'-')+' • 🎹 '+esc(sc.keys||'-')+' • Baixo: '+esc(sc.bass||'-')+'</div><div>'+(ms.map(s=>'<span class="badge">'+esc(s.title)+' ('+esc(s.tom)+')</span>').join('')||'<span class="badge gray">Sem músicas</span>')+'</div></div><button class="btn2 noPrint" onclick="delScale('+sc.id+')">Excluir</button></div>'}
 function renderScales(){let sorted=[...scales].sort((a,b)=>a.date.localeCompare(b.date));$('scaleList').innerHTML=sorted.map(scaleHTML).join('')||'<p style="color:#aaa">Nenhuma escala.</p>';$('nextScales').innerHTML=sorted.slice(0,3).map(scaleHTML).join('')||'<p style="color:#aaa">Monte sua primeira escala.</p>';$('triList').innerHTML=sorted.map(scaleHTML).join('')}
 function delScale(id){scales=scales.filter(s=>s.id!=id);save('ls_scales',scales);renderAll()}
-function genTrimester(){let v=$('triMonth').value;if(!v)return alert('Escolha o mês inicial');let [y,m]=v.split('-').map(Number);let created=0;for(let k=0;k<3;k++){let d=new Date(y,m-1+k,1);while(d.getDay()!=0)d.setDate(d.getDate()+1);while(d.getMonth()==m-1+k){let iso=d.toISOString().slice(0,10);if(!scales.find(s=>s.date==iso)){scales.push({id:Date.now()+created,date:iso,type:'Domingo — Manhã',singer:'',backing:'',drums:'',guitar:'',keys:'',bass:'',songs:[]});created++}d.setDate(d.getDate()+7)}}save('ls_scales',scales);renderAll();alert(created+' domingos criados no trimestre!');showPage('trimestral')}
-function shareWhats(){let txt='📅 ESCALA TRIMESTRAL — PIBI EXÉRCITO DE DEUS\n\n'+scales.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>`${new Date(s.date+'T12:00').toLocaleDateString('pt-BR')} ${s.type}\n🎤 ${s.singer||'-'} 🥁 ${s.drums||'-'} 🎸 ${s.guitar||'-'} 🎹 ${s.keys||'-'} Baixo ${s.bass||'-'}`).join('\n\n');window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
+function genTrimester(){let v=$('triMonth').value;if(!v)return alert('Escolha o mês inicial');let [y,m]=v.split('-').map(Number);let created=0;for(let k=0;k<3;k++){let d=new Date(y,m-1+k,1);while(d.getDay()!=0)d.setDate(d.getDate()+1);while(d.getMonth()==m-1+k){let iso=d.toISOString().slice(0,10);if(!scales.find(s=>s.date==iso)){scales.push({id:Date.now()+created,date:iso,type:'Domingo — Manhã',singer:'',backing:'',drums:'',guitar:'',keys:'',bass:'',songs:[]});created++}d.setDate(d.getDate()+7)}}save('ls_scales',scales);renderAll();alert(created+' domingos criados!');showPage('trimestral')}
+function shareWhats(){let txt='📅 ESCALA TRIMESTRAL — PIBI EXÉRCITO DE DEUS\n\n'+[...scales].sort((a,b)=>a.date.localeCompare(b.date)).map(s=>new Date(s.date+'T12:00').toLocaleDateString('pt-BR')+' '+s.type+'\n🎤 '+(s.singer||'-')).join('\n\n');window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
 $('eDate').value=new Date().toISOString().slice(0,8)+'22';
-</script>
-</body>
-</html>
+</script></body></html>
