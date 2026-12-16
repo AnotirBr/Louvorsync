@@ -228,7 +228,8 @@ function openVideo(title,url,info){
       };
     };
   }else{
-    $('videoFrame').src='https://www.youtube.com/results?search_query='+encodeURIComponent(title);
+    $('videoFrame').src='';
+    $('videoInfo').innerHTML='Este item não tem um vídeo específico vinculado. <a style="color:#c9a227;font-weight:800" target="_blank" href="https://www.youtube.com/results?search_query='+encodeURIComponent(title)+'">Buscar este louvor no YouTube ↗</a><br><span style="color:#888">Abra o vídeo, pegue o link e cadastre na música para assistir aqui dentro.</span>';
   }
   $('videoModal').classList.remove('hidden');
 }
