@@ -178,7 +178,7 @@ table{width:100%;border-collapse:collapse;background:#141414;border-radius:14px;
 </div>
 
 <!-- VIDEO MODAL -->
-<div id="videoModal" class="modal hidden"><div class="modalBox"><button class="close" onclick="closeVideo()">✕</button><h3 id="videoTitle" style="margin-bottom:12px"></h3><iframe id="videoFrame" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe><p id="videoInfo" style="margin-top:10px;color:#aaa;font-size:13px"></p></div></div>
+<div id="videoModal" class="modal hidden"><div class="modalBox"><button class="close" onclick="closeVideo()">✕</button><h3 id="videoTitle" style="margin-bottom:12px"></h3><div id="videoWrap"><iframe id="videoFrame" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Vídeo do YouTube"></iframe></div><p id="videoInfo" style="margin-top:10px;color:#aaa;font-size:13px"></p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a id="videoExternal" class="btn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="#">↗ Abrir no YouTube (se o dono bloquear aqui)</a><button class="btn2" onclick="closeVideo()">Fechar</button></div><p style="margin-top:8px;color:#888;font-size:12px">Alguns vídeos são bloqueados pelo próprio YouTube/dono para exibição em outros sites. Nesses casos, use o botão acima — o problema não é o LouvorSync.</p></div></div>
 
 <script>
 const TONS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","Cm","C#m","Dm","D#m","Em","Fm","F#m","Gm","G#m","Am","A#m","Bm"];
