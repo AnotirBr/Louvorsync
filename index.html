@@ -137,8 +137,10 @@ h3.sec{font-family:'Bebas Neue';font-size:38px;letter-spacing:.05em;margin:28px 
 <script>
 const TONS=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B","Cm","C#m","Dm","D#m","Em","Fm","F#m","Gm","G#m","Am","A#m","Bm"];
 const BASE={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,Cm:0,"C#m":1,Dm:2,"D#m":3,Em:4,Fm:5,"F#m":6,Gm:7,"G#m":8,Am:9,"A#m":10,Bm:11,Ab:8};
-const $=id=>document.getElementById(id),load=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d)),save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let mode='login';let users=load('ls_users',[{name:'Administrador Pibi',email:'admin@pibi.com',pass:'123456',role:'Ministro de Louvor'}]);save('ls_users',users);
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const load=store.get,save=store.set;
+let mode='login';let users=store.get('ls_users',null);if(!Array.isArray(users)||!users.length)users=[{name:'Administrador Pibi',email:'admin@pibi.com',pass:'123456',role:'Ministro de Louvor'}];if(!users.find(u=>u.email=='admin@pibi.com'))users.push({name:'Administrador Pibi',email:'admin@pibi.com',pass:'123456',role:'Ministro de Louvor'});save('ls_users',users);
 let songs=load('ls_songs',[{id:1,title:'Oceanos (Onde Meus Pés Podem Falhar)',artist:'Hillsong em Português',tom:'G',bpm:66,cat:'Adoração',url:'https://www.youtube.com/watch?v=1p0x-sVarKg',cifra:'',versionBy:'',obs:''},{id:2,title:'Quão Grande És',artist:'Fernandinho',tom:'G#',bpm:72,cat:'Louvor',url:'https://www.youtube.com/watch?v=du2tH1KEd7c',cifra:'',versionBy:'',obs:''},{id:3,title:'Grandes Coisas',artist:'Fernandinho',tom:'D',bpm:78,cat:'Louvor',url:'https://www.youtube.com/watch?v=1wP0l9T0p0o',cifra:'',versionBy:'',obs:''}]);
 let singers=load('ls_singers',[{id:1,name:'Ana Clara Santos',role:'Cantora principal',voice:'Soprano',tom:'G',toms:'G, A, E, Am',whats:''},{id:2,name:'Lucas Almeida',role:'Ministro(a)',voice:'Tenor',tom:'D',toms:'D, E, G, Bm',whats:''}]);
 let members=load('ls_members',[{id:1,name:'Pedro Rocha',role:'Bateria',whats:''},{id:2,name:'Rafael Lima',role:'Guitarra',whats:''},{id:3,name:'Mariana Costa',role:'Teclado',whats:''},{id:4,name:'João Ferreira',role:'Contrabaixo',whats:''}]);
