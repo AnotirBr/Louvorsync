@@ -210,7 +210,28 @@ function logout(){localStorage.removeItem('ls_session');location.reload()}
 if(localStorage.getItem('ls_session'))login(localStorage.getItem('ls_session'));
 function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+p).classList.remove('hidden');document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('active',b.dataset.page==p));window.scrollTo(0,0)}
 function ytId(url){if(!url)return'';let m=url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{6,})/);return m?m[1]:''}
-function openVideo(title,url,info){let id=ytId(url);$('videoTitle').textContent=title;$('videoInfo').textContent=info||'';$('videoFrame').src=id?`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`:'https://www.youtube.com/results?search_query='+encodeURIComponent(title);$('videoModal').classList.remove('hidden')}
+function openVideo(title,url,info){
+  let id=ytId(url);
+  $('videoTitle').textContent=title;
+  $('videoInfo').textContent=info||'';
+  if(id){
+    // Primeiro tenta embed padrão (funciona na maioria)
+    $('videoFrame').src=`https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    // Se der erro ou vídeo indisponível, fallback automático
+    $('videoFrame').onerror=()=>{
+      console.log('Embed padrão falhou, tentando youtube-nocookie...');
+      $('videoFrame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      $('videoFrame').onerror=()=>{
+        console.log('Ambos falharam — abrindo no YouTube');
+        window.open(`https://www.youtube.com/watch?v=${id}`,'_blank');
+        closeVideo();
+      };
+    };
+  }else{
+    $('videoFrame').src='https://www.youtube.com/results?search_query='+encodeURIComponent(title);
+  }
+  $('videoModal').classList.remove('hidden');
+}
 function closeVideo(){$('videoFrame').src='';$('videoModal').classList.add('hidden')}
 function toneDist(a,b){if(!a||!b)return 99;let d=Math.abs((BASE[a]??-9)-(BASE[b]??99));return Math.min(d,12-d)}
 function toneLabel(songTom,want){if(!want)return `<span class="badge">Tom ${songTom}</span>`;let d=toneDist(songTom,want);if(d==0)return `<span class="badge green">✓ Tom exato ${want}</span>`;let diff=((BASE[songTom]-BASE[want]+12)%12);let up=diff>6?diff-12:diff;return `<span class="badge gray">Parecido: ${songTom} (${up>0?'+':''}${up} semitons de ${want})</span>`}
