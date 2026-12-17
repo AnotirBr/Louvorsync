@@ -1,0 +1,72 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Criar chave de assinatura (só na primeira vez)
+        if: env.ANDROID_KEY_PASSWORD != ''
+        run: |
+          if [ ! -f android/release.keystore ]; then
+            keytool -genkeypair -keystore android/release.keystore -storetype PKCS12 \
+              -alias louvorsync -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$ANDROID_KEY_PASSWORD" -keypass "$ANDROID_KEY_PASSWORD" \
+              -dname "CN=LouvorSync, O=PIBI Exercito de Deus, C=BR"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add android/release.keystore
+            git commit -m "Chave de assinatura do app Android [skip ci]"
+            git push
+          fi
+
+      - name: Compilar APK
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: Impressão digital (SHA-256) da assinatura
+        run: |
+          if [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            FP=$(keytool -list -v -keystore android/release.keystore -alias louvorsync -storepass "$ANDROID_KEY_PASSWORD" | grep 'SHA256:' | sed 's/.*SHA256: //')
+            TIPO="oficial"
+          else
+            FP=$(keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android | grep 'SHA256:' | sed 's/.*SHA256: //')
+            TIPO="teste (debug) — configure o secret ANDROID_KEY_PASSWORD"
+          fi
+          echo "SHA256_FINGERPRINT=$FP"
+          { echo "### APK LouvorSync"; echo "- Assinatura: $TIPO"; echo "- SHA-256: \`$FP\`"; } >> "$GITHUB_STEP_SUMMARY"
+          cp android/app/build/outputs/apk/release/app-release.apk LouvorSync.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LouvorSync-apk
+          path: LouvorSync.apk
+
+      - name: Publicar na página de Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ github.run_number }}
+          name: LouvorSync Android v1.0.${{ github.run_number }}
+          body: "Baixe o **LouvorSync.apk** abaixo e instale no celular/tablet Android."
+          files: LouvorSync.apk
+          make_latest: "true"

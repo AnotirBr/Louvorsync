@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' }
+
+def keyPass = System.getenv('ANDROID_KEY_PASSWORD')
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'br.com.pibi.louvorsync'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'br.com.pibi.louvorsync'
+        minSdk 21
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            if (keyPass) {
+                storeFile rootProject.file('release.keystore')
+                storePassword keyPass
+                keyAlias 'louvorsync'
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keyPass ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
