@@ -47,7 +47,12 @@ service cloud.firestore {
 | `scales` | escalas |
 | `publicas` | escalas compartilhadas em modo exibição (link curto `#ver=ID`) |
 
-## 5. O que muda no código (peça para o Claude implementar)
+## 5. ✅ Já implementado no código
+
+> Login, sincronização em tempo real, migração dos dados do aparelho e link público já estão no `index.html`. Faltam só os passos 2 e 3 acima no console.
+> **Use e-mails sem acento** ao cadastrar (ex.: `lideranca@pibi.com.br`). O app remove acentos ao digitar.
+
+### Detalhes
 Envie o `firebaseConfig` e peça: *"implemente o Firebase no LouvorSync conforme docs/FIREBASE.md"*. As mudanças serão:
 - Carregar o SDK do Firebase (via `https://www.gstatic.com/firebasejs/...`).
 - Trocar o login local por `signInWithEmailAndPassword` (e "Esqueci a senha" com `sendPasswordResetEmail`).
