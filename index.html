@@ -441,12 +441,16 @@ function isoLocal(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(
 $('eDate').value=isoLocal(new Date());
 async function packData(o){let bytes=new TextEncoder().encode(JSON.stringify(o)),pre='j';if(window.CompressionStream){bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());pre='z'}let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return pre+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 async function unpackData(str){let pre=str[0],b64=str.slice(1).replace(/-/g,'+').replace(/_/g,'/');let bin=atob(b64),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));if(pre=='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(bytes))}
-async function shareScales(ids){let today=isoLocal(new Date()),list=[...scales].filter(s=>ids?ids.includes(s.id):s.date>=today).sort((a,b)=>a.date.localeCompare(b.date));if(!list.length)return alert('Nenhuma escala futura para compartilhar.');
-let data=buildShare(list);
-/* Link autocontido: funciona sem login, Firebase ou permissões do banco. */ var url=location.href.split('#')[0].split('?')[0]+'#ver='+await packData(data);
-let txt='📅 Escala do Louvor — Pibi Exército de Deus\nVeja músicas, tons, cifras e vídeos (sem login):\n'+url;
-if(navigator.share){try{await navigator.share({title:'Escala do Louvor',text:txt});return}catch(e){if(e.name=='AbortError')return}}
-try{await navigator.clipboard.writeText(url)}catch(e){}if(confirm('🔗 Link copiado!\n\nQuer enviar agora pelo WhatsApp?'))openInApp('https://wa.me/?text='+encodeURIComponent(txt),'WhatsApp')}
+async function shareScales(ids){
+ let today=isoLocal(new Date()),list=[...scales].filter(s=>ids?ids.includes(s.id):s.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!list.length)return alert('Nenhuma escala futura para compartilhar.');
+ let data=buildShare(list),base=location.href.split('#')[0].split('?')[0],url=base+'#ver='+await packData(data);
+ let txt='📅 Escala do Louvor — Pibi Exército de Deus\nVeja músicas, tons, cifras e vídeos (sem login):\n'+url;
+ let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true}}catch(e){}
+ if(!copied){let ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{copied=document.execCommand('copy')}catch(e){}ta.remove()}
+ if(navigator.share){try{await navigator.share({title:'Escala do Louvor',text:txt,url:url});return}catch(e){if(e.name=='AbortError')return}}
+ if(confirm((copied?'Link copiado!':'Copie o link abaixo:')+'\n\n'+url+'\n\nQuer enviar agora pelo WhatsApp?'))openInApp('https://wa.me/?text='+encodeURIComponent(txt),'WhatsApp')
+}
 function upcomingScales(){let today=isoLocal(new Date());return [...scales].filter(s=>s.date>=today).sort((a,b)=>a.date.localeCompare(b.date))}
 function buildShare(list){return{v:1,s:list.map(sc=>{let sg=singers.find(x=>x.name==sc.singer);return{i:sc.id,d:sc.date,h:sc.time||'',t:sc.type,p:{'🎤 Cantor(a)':sc.singer,'🎙️ Backing':sc.backing,'🥁 Bateria':sc.drums,'🎸 Guitarra':sc.guitar,'🎹 Teclado':sc.keys,'🎸 Baixo':sc.bass},m:sc.songs.map(id=>songs.find(x=>x.id==id)).filter(Boolean).map(m=>{let st=sg&&sg.tom&&m.tom?semitoneDiff(m.tom,sg.tom):0;return{n:m.title,a:m.artist,o:m.tom,k:st?sg.tom:m.tom,u:ytId(m.url),c:m.chords?transpose(m.chords,st):'',b:m.bpm}})}})}}
 async function initViewMode(){if(!location.hash.startsWith('#ver='))return;$('loginScreen').classList.add('hidden');$('app').classList.add('hidden');$('viewMode').classList.remove('hidden');const bad=m=>$('viewList').innerHTML='<p style="color:#ff8f8f">'+m+'</p>';let h=location.hash.slice(5);
