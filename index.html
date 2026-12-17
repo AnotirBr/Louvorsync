@@ -443,7 +443,7 @@ async function packData(o){let bytes=new TextEncoder().encode(JSON.stringify(o))
 async function unpackData(str){let pre=str[0],b64=str.slice(1).replace(/-/g,'+').replace(/_/g,'/');let bin=atob(b64),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));if(pre=='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(bytes))}
 async function shareScales(ids){let today=isoLocal(new Date()),list=[...scales].filter(s=>ids?ids.includes(s.id):s.date>=today).sort((a,b)=>a.date.localeCompare(b.date));if(!list.length)return alert('Nenhuma escala futura para compartilhar.');
 let data=buildShare(list);
-if(window.FB&&FB.user){try{await FB.publish(buildShare(upcomingScales()))}catch(e){return alert('Não consegui publicar a escala: '+fbErr(e))}var url=location.href.split('#')[0].split('?')[0]+'#ver=pub'+(ids?':'+ids.join(','):'')}else var url=location.href.split('#')[0]+'#ver='+await packData(data);
+/* Link autocontido: funciona sem login, Firebase ou permissões do banco. */ var url=location.href.split('#')[0].split('?')[0]+'#ver='+await packData(data);
 let txt='📅 Escala do Louvor — Pibi Exército de Deus\nVeja músicas, tons, cifras e vídeos (sem login):\n'+url;
 if(navigator.share){try{await navigator.share({title:'Escala do Louvor',text:txt});return}catch(e){if(e.name=='AbortError')return}}
 try{await navigator.clipboard.writeText(url)}catch(e){}if(confirm('🔗 Link copiado!\n\nQuer enviar agora pelo WhatsApp?'))openInApp('https://wa.me/?text='+encodeURIComponent(txt),'WhatsApp')}
