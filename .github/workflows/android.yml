@@ -47,10 +47,11 @@ jobs:
       - name: Impressão digital (SHA-256) da assinatura
         run: |
           if [ -n "$ANDROID_KEY_PASSWORD" ]; then
-            FP=$(keytool -list -v -keystore android/release.keystore -alias louvorsync -storepass "$ANDROID_KEY_PASSWORD" | grep 'SHA256:' | sed 's/.*SHA256: //')
+            FP=$(keytool -list -v -keystore android/release.keystore -alias louvorsync -storepass "$ANDROID_KEY_PASSWORD" | grep -m1 -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}')
             TIPO="oficial"
           else
-            FP=$(keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android | grep 'SHA256:' | sed 's/.*SHA256: //')
+            KS=$(find "$HOME" -name debug.keystore 2>/dev/null | head -1)
+            FP=$(keytool -list -v -keystore "$KS" -alias androiddebugkey -storepass android | grep -m1 -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}')
             TIPO="teste (debug) — configure o secret ANDROID_KEY_PASSWORD"
           fi
           echo "SHA256_FINGERPRINT=$FP"
