@@ -1,1 +1,73 @@
-{"name": "LouvorSync • Pibi Exército de Deus", "short_name": "LouvorSync", "start_url": "./", "display": "standalone", "background_color": "#0a0a0a", "theme_color": "#0a0a0a", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{
+ "id": "./",
+ "name": "LouvorSync • PIBI Exército de Deus",
+ "short_name": "LouvorSync",
+ "description": "Escalas, repertório, cifras no tom do vocalista e vídeos do Ministério de Louvor.",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
+ "orientation": "portrait",
+ "background_color": "#08080a",
+ "theme_color": "#08080a",
+ "categories": [
+  "music",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Músicas",
+   "url": "./?p=musicas",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Escalas",
+   "url": "./?p=escalas",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Trimestral",
+   "url": "./?p=trimestral",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
