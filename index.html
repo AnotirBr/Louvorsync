@@ -424,7 +424,7 @@ function downloadBlob(blob,name){let a=document.createElement('a'),u=URL.createO
 async function shareWhats(){let rows=scaleRows(exportList());if(!rows.length)return alert('Nenhuma escala para enviar.');
 let roles=x=>[['🥁 Bateria',x.drums],['🎸 Guitarra',x.guitar],['🎹 Teclado',x.keys],['🎸 Baixo',x.bass]].filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\n');
 let txt='*📅 ESCALA DO LOUVOR*\n_PIBI • Ministério Exército de Deus_\n'+periodo(rows)+'\n'+rows.map(x=>'\n━━━━━━━━━━━━━━\n*'+x.wd.charAt(0).toUpperCase()+x.wd.slice(1)+', '+x.date.slice(0,5)+(x.time?' • '+x.time:'')+'* · '+x.type+'\n🎤 *Vocais:* '+(x.singer||'A definir')+(roles(x)?'\n'+roles(x):'')+(x.ms.length?'\n\n🎶 *Repertório*\n'+x.ms.map((m,i)=>(i+1)+'. '+m.n+' — tom *'+(m.k||'-')+'*'+(m.s?' • 🎤 '+m.s:'')).join('\n'):'\n\n🎶 Repertório a definir')).join('\n');
-if(window.FB&&FB.user){try{await FB.publish(buildShare(upcomingScales()));txt+='\n\n━━━━━━━━━━━━━━\n🔗 Cifras e vídeos:\n'+location.href.split('#')[0].split('?')[0]+'#ver=pub'}catch(e){}}
+let link='';if(window.FB&&FB.user){try{await FB.publish(buildShare(upcomingScales()));link=location.href.split('#')[0].split('?')[0]+'#ver=pub'}catch(e){}}if(!link)try{link=location.href.split('#')[0].split('?')[0]+'#ver='+await packData(buildShare(exportList()))}catch(e){}if(link)txt+='\n\n━━━━━━━━━━━━━━\n🔗 *Confira a escala, tons, cifras e vídeos:*\n'+link;
 txt+='\n\n_Deus abençoe o ministério!_ 🙏';
 if(navigator.share&&/android|iphone|ipad/i.test(navigator.userAgent)){try{await navigator.share({text:txt});return}catch(e){if(e.name=='AbortError')return}}
 openInApp('https://wa.me/?text='+encodeURIComponent(txt),'WhatsApp')}
