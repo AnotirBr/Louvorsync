@@ -29,6 +29,13 @@ service cloud.firestore {
     match /{doc=**} {
       allow read, write: if request.auth != null;
     }
+    // Confirmação de presença: qualquer membro com o link pode marcar
+    match /presencas/{id} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['i','n','v','at'])
+        && request.resource.data.v in ['sim','nao']
+        && request.resource.data.n is string && request.resource.data.n.size() < 80;
+    }
     // Escalas compartilhadas: qualquer pessoa com o link pode LER
     match /publicas/{id} {
       allow read: if true;

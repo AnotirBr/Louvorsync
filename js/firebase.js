@@ -14,10 +14,13 @@ const FB={user:null,
   for(const id of [...m.keys()])if(!ids.has(id)){ops.push(b=>b.delete(doc(db,col,id)));m.delete(id)}
   for(let i=0;i<ops.length;i+=400){const b=writeBatch(db);ops.slice(i,i+400).forEach(f=>f(b));await b.commit()}},
  publish:data=>setDoc(doc(db,'publicas','escala'),{json:JSON.stringify(data),updated:Date.now()}),
+ setPresence:(i,n,v)=>setDoc(doc(db,'presencas',(String(i)+'_'+n).replace(/[\/]/g,'-').slice(0,140)),{i:Number(i),n:String(n),v,at:Date.now()}),
+ watchPresence:cb=>onSnapshot(collection(db,'presencas'),s=>{const m={};s.docs.forEach(d=>{const x=d.data();m[x.i+'|'+x.n]=x.v});cb(m)},e=>console.warn(e)),
  watchPublic:cb=>onSnapshot(doc(db,'publicas','escala'),s=>cb(s.exists()?JSON.parse(s.data().json):null),e=>{console.warn(e);cb(null,e)})};
 let started=false;
 async function start(){if(started)return;started=true;
  try{const meta=doc(db,'meta','app'),ms=await getDoc(meta);if(!ms.exists()){for(const c of COLS)await FB.push(c,window.getLocal(c));await setDoc(meta,{migrated:true,at:Date.now()})}}catch(e){window.fbWarn&&fbWarn(e)}
+ FB.watchPresence(m=>window.applyPresence&&applyPresence(m));
  for(const c of COLS)onSnapshot(collection(db,c),snap=>{const arr=snap.docs.map(d=>d.data()),m=synced[c]=new Map();arr.forEach(it=>m.set(String(it.id),stable(it)));window.applyRemote(c,arr)},e=>window.fbWarn&&fbWarn(e))}
 onAuthStateChanged(auth,u=>{FB.user=u;window.onFbAuth&&onFbAuth(u);if(u&&!location.hash.startsWith('#ver='))start()});
 window.FB=FB;window.fbReady(FB);
